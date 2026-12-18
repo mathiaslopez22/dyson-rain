@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dyson Rain – Victime de son succès</title>
+<meta name="description" content="Dyson Rain est en rupture de stock. Laisse ton e-mail ou ton numéro, on te prévient dès son retour.">
+<meta property="og:title" content="Dyson Rain – Victime de son succès">
+<meta property="og:description" content="Réassort prochainement. Sois prévenu(e) du retour en stock.">
+<meta property="og:image" content="apercu.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{font-family:'Jost',system-ui,sans-serif;color:#141414;background:#EDE7DD;-webkit-font-smoothing:antialiased}
+  button,input{font-family:inherit}
+
+  .hero{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;display:flex;justify-content:flex-end}
+  .hero__img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+  .hero__blur{position:absolute;inset:0;
+    -webkit-backdrop-filter:blur(26px) saturate(1.05);backdrop-filter:blur(26px) saturate(1.05);
+    -webkit-mask-image:linear-gradient(90deg,transparent 36%,rgba(0,0,0,.55) 52%,#000 68%);
+    mask-image:linear-gradient(90deg,transparent 36%,rgba(0,0,0,.55) 52%,#000 68%)}
+  .hero__tint{position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,240,233,0) 42%,rgba(244,240,233,.38) 66%,rgba(244,240,233,.5) 100%)}
+
+  .logo{position:absolute;top:36px;left:clamp(24px,4vw,56px);z-index:2;font-size:28px;letter-spacing:-.5px;line-height:1}
+  .logo b{font-weight:700}.logo span{font-weight:300}
+
+  .copy{position:relative;z-index:1;width:min(520px,42%);padding:120px clamp(24px,5vw,80px) 36px 0;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
+  .copy__main{display:flex;flex-direction:column;gap:24px}
+  .tag{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;letter-spacing:1.6px;text-transform:uppercase;color:#3A3630}
+  .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:#2F55D4}
+  h1{margin:0;font-size:clamp(48px,5.4vw,80px);line-height:1;font-weight:600;letter-spacing:-1.8px}
+  h1 em{font-style:normal;color:#2F55D4}
+  .lead{margin:0;font-size:20px;line-height:1.45;color:#2B2823}
+  .actions{display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding-top:6px}
+  .waitlist{font-size:15px;color:#3A3630}.waitlist strong{color:#2F55D4;font-weight:600}
+  .notice{font-size:12px;line-height:1.5;color:#3A3630;max-width:400px}.notice strong{color:#141414;font-weight:600}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:58px;padding:0 28px;border:0;border-radius:2px;background:#141414;color:#fff;font-size:17px;font-weight:500;cursor:pointer;transition:background .2s}
+  .btn:hover{background:#2F55D4}
+  .btn:focus-visible,.seg button:focus-visible,.close:focus-visible{outline:2px solid #2F55D4;outline-offset:3px}
+  .btn[disabled]{opacity:.6;cursor:wait}
+
+  /* Panneau latéral */
+  .veil{position:fixed;inset:0;z-index:10;background:rgba(20,20,20,.32);opacity:0;pointer-events:none;transition:opacity .3s}
+  .panel{position:fixed;top:0;right:0;bottom:0;z-index:11;width:min(440px,100%);background:#fff;padding:32px 36px;display:flex;flex-direction:column;gap:28px;overflow-y:auto;transform:translateX(100%);transition:transform .5s cubic-bezier(.22,1,.36,1);visibility:hidden}
+  body.is-open .veil{opacity:1;pointer-events:auto}
+  body.is-open .panel{transform:none;visibility:visible}
+  .panel__top{display:flex;align-items:center;justify-content:space-between}
+  .panel__top .logo{position:static;font-size:20px}
+  .close{width:44px;height:44px;border:0;border-radius:2px;background:#F5F2EC;color:#141414;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .close:hover{background:#EDE7DD}
+  .panel h2{margin:0 0 10px;font-size:30px;line-height:1.1;font-weight:600;letter-spacing:-.6px}
+  .panel p{margin:0;font-size:16px;line-height:1.5;color:#5C574F}
+  form{display:flex;flex-direction:column;gap:22px}
+  .seg{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid #141414;border-radius:2px}
+  .seg button{min-height:48px;border:0;background:#fff;color:#141414;font-size:16px;font-weight:500;cursor:pointer}
+  .seg button[aria-pressed="true"]{background:#141414;color:#fff}
+  .field{display:flex;flex-direction:column;gap:8px}
+  .field label{font-size:14px;font-weight:500;color:#3A3630}
+  .field input{min-height:56px;padding:0 16px;border:1.5px solid #CFC7BA;border-radius:2px;font-size:17px;color:#141414;background:#fff}
+  .field input:focus{outline:2px solid #2F55D4;outline-offset:2px}
+  .field input.has-error{border-color:#B3261E}
+  .error{font-size:14px;color:#B3261E;min-height:0}
+  .fine{font-size:13px !important;color:#6B655C !important}
+  .done{display:none;flex-direction:column;gap:18px;padding-top:24px}
+  .done__check{width:56px;height:56px;border-radius:50%;background:#2F55D4;color:#fff;display:flex;align-items:center;justify-content:center}
+  body.is-done .done{display:flex}
+  body.is-done .step{display:none}
+
+  @media (max-width:760px){
+    .hero{flex-direction:column}
+    .hero__img{position:relative;height:58vh;object-position:50% 60%}
+    .hero__blur,.hero__tint{display:none}
+    .copy{width:100%;padding:32px 24px 40px;background:#EDE7DD}
+  }
+  @media (prefers-reduced-motion:reduce){.panel,.veil{transition:none}}
+</style>
+</head>
+<body>
+
+<main class="hero">
+  <img class="hero__img" src="dyson-rain-salon.jpg" alt="Dyson Rain dans un salon lumineux">
+  <div class="hero__blur" aria-hidden="true"></div>
+  <div class="hero__tint" aria-hidden="true"></div>
+
+  <div class="logo"><b>dyson</b> <span>rain</span></div>
+
+  <div class="copy">
+    <div></div>
+    <div class="copy__main">
+      <div class="tag">Rupture de stock</div>
+      <h1>Victime de son <em>succès.</em></h1>
+      <p class="lead">Réassort prochainement. Laisse ton contact, on te prévient dès son retour.</p>
+      <div class="actions">
+        <button class="btn" id="open" aria-haspopup="dialog" aria-controls="panel">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          Me prévenir du retour
+        </button>
+        <div class="waitlist"><strong>370 000 foyers</strong> déjà sur liste d'attente</div>
+      </div>
+    </div>
+    <div class="notice"><strong>L'eau de demain consomme l'électricité d'aujourd'hui. Utilisez Rain avec modération.</strong> 1 L d'eau produite = 0,29 kWh.</div>
+  </div>
+</main>
+
+<div class="veil" id="veil" aria-hidden="true"></div>
+<aside class="panel" id="panel" role="dialog" aria-modal="true" aria-labelledby="panel-title">
+  <div class="panel__top">
+    <div class="logo"><b>dyson</b> <span>rain</span></div>
+    <button class="close" id="close" aria-label="Fermer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div class="step">
+    <h2 id="panel-title">Sois prévenu(e) du retour en stock.</h2>
+    <p>Un seul message, dès que Dyson Rain est de nouveau disponible.</p>
+  </div>
+
+  <form class="step" id="form" novalidate>
+    <div class="seg" role="group" aria-label="Moyen de contact">
+      <button type="button" data-channel="email" aria-pressed="true">E-mail</button>
+      <button type="button" data-channel="sms" aria-pressed="false">SMS</button>
+    </div>
+    <div class="field">
+      <label for="contact" id="contact-label">Adresse e-mail</label>
+      <input id="contact" name="contact" type="email" autocomplete="email" placeholder="prenom@exemple.fr" required>
+      <div class="error" id="error" role="alert"></div>
+    </div>
+    <button type="submit" class="btn" id="submit">Me prévenir</button>
+  </form>
+  <p class="step fine">Tes coordonnées servent uniquement à cette alerte. Désinscription possible à tout moment.</p>
+
+  <div class="done" aria-live="polite">
+    <div class="done__check"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2>C'est noté.</h2>
+    <p>Tu recevras <span id="done-channel">un e-mail</span> à <strong id="done-value"></strong> dès que Dyson Rain est de retour.</p>
+    <button class="btn" id="done-close" style="align-self:flex-start;min-height:52px">Fermer</button>
+  </div>
+</aside>
+
+<script>
+  /* ====== RÉGLAGE ======
+     Pour recevoir vraiment les inscriptions, crée un formulaire gratuit sur https://formspree.io
+     et colle ici son adresse (ex. "https://formspree.io/f/abcdwxyz").
+     Tant que c'est vide, le site marche en mode démo : il affiche la confirmation sans rien envoyer. */
+  const FORM_ENDPOINT = "";
+
+  const body = document.body;
+  const openBtn = document.getElementById('open');
+  const panel = document.getElementById('panel');
+  const form = document.getElementById('form');
+  const input = document.getElementById('contact');
+  const label = document.getElementById('contact-label');
+  const errorBox = document.getElementById('error');
+  const submitBtn = document.getElementById('submit');
+  let channel = 'email';
+
+  function openPanel(){ body.classList.add('is-open'); body.classList.remove('is-done'); form.reset(); clearError(); setTimeout(()=>input.focus(), 350); }
+  function closePanel(){ body.classList.remove('is-open'); openBtn.focus(); }
+  function clearError(){ errorBox.textContent=''; input.classList.remove('has-error'); }
+  function showError(msg){ errorBox.textContent=msg; input.classList.add('has-error'); input.focus(); }
+
+  openBtn.addEventListener('click', openPanel);
+  document.getElementById('close').addEventListener('click', closePanel);
+  document.getElementById('done-close').addEventListener('click', closePanel);
+  document.getElementById('veil').addEventListener('click', closePanel);
+  panel.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+
+  document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+    channel = b.dataset.channel;
+    document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    const isEmail = channel === 'email';
+    label.textContent = isEmail ? 'Adresse e-mail' : 'Numéro de téléphone';
+    input.type = isEmail ? 'email' : 'tel';
+    input.autocomplete = isEmail ? 'email' : 'tel';
+    input.placeholder = isEmail ? 'prenom@exemple.fr' : '06 12 34 56 78';
+    input.value = ''; clearError(); input.focus();
+  }));
+  input.addEventListener('input', clearError);
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = input.value.trim();
+    if (channel === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return showError('Entre une adresse e-mail valide.');
+    if (channel === 'sms' && v.replace(/[^0-9]/g, '').length < 9) return showError('Entre un numéro de téléphone valide.');
+
+    if (FORM_ENDPOINT) {
+      submitBtn.disabled = true; submitBtn.textContent = 'Envoi…';
+      try {
+        const res = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify({ canal: channel === 'email' ? 'E-mail' : 'SMS', contact: v, produit: 'Dyson Rain' })
+        });
+        if (!res.ok) throw new Error();
+      } catch {
+        submitBtn.disabled = false; submitBtn.textContent = 'Me prévenir';
+        return showError("L'envoi n'a pas marché. Réessaie dans un instant.");
+      }
+      submitBtn.disabled = false; submitBtn.textContent = 'Me prévenir';
+    }
+    document.getElementById('done-channel').textContent = channel === 'email' ? 'un e-mail' : 'un SMS';
+    document.getElementById('done-value').textContent = v;
+    body.classList.add('is-done');
+  });
+</script>
+</body>
+</html>
